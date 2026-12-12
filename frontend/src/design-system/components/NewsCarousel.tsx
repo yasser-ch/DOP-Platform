@@ -48,6 +48,8 @@ export function NewsCarousel({ slides }: { slides: Slide[] }) {
   if (!slide) return null
 
   return (
+    // Les flèches du clavier et le survol complètent les boutons, qui restent le moyen principal.
+    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <section
       className="gov-carousel"
       aria-roledescription="carrousel"

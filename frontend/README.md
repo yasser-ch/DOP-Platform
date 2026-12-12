@@ -17,6 +17,8 @@ npm install      # installe les dépendances (npm ci pour une installation repro
 npm run dev      # serveur de développement sur http://localhost:5173
 npm run dev:mocks # même serveur avec l'API simulée (sans backend)
 npm run build    # vérification TypeScript puis build de production dans dist/
+npm run lint     # ESLint (TypeScript, hooks React, accessibilité)
+npm test         # tests Vitest + Testing Library
 ```
 
 ## Pages et routage
@@ -74,6 +76,10 @@ Le jeton JWT n'est pas géré ici : le contexte d'authentification le fournit av
 ## Authentification
 
 Le jeton JWT est conservé **en mémoire uniquement** (`src/auth/AuthContext.tsx`) : recharger la page déconnecte. La déconnexion est automatique à l'expiration (15 minutes) ou sur un 401. Le rôle lu dans le jeton sert à l'affichage ; les droits sont contrôlés par le backend. La protection des routes relève de S43 et le code OTP de S86.
+
+## Qualité et sécurité
+
+La CI (`.github/workflows/frontend.yml`) enchaîne `npm audit --audit-level=high` (échec sur une vulnérabilité HIGH ou CRITICAL), le lint, les tests, le build et la vérification que les mocks sont absents de `dist/`. TypeScript reste en version 6.0 tant que typescript-eslint ne prend pas en charge la version 7.
 
 ## Fonctionnement du proxy `/api`
 
