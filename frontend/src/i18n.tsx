@@ -7,6 +7,8 @@ export type Lang = 'fr' | 'ar'
 
 const STRINGS = {
   fr: {
+    logout: 'Déconnexion',
+    sessionExpired: 'Votre session a expiré. Veuillez vous reconnecter.',
     brand: 'Plateforme DOP',
     menu: 'Menu principal',
     menuDeclaration: 'La déclaration',
@@ -60,6 +62,8 @@ const STRINGS = {
     cookieMore: 'En savoir plus',
   },
   ar: {
+    logout: 'تسجيل الخروج',
+    sessionExpired: 'انتهت جلستك. المرجو تسجيل الدخول من جديد.',
     brand: 'منصة DOP',
     menu: 'القائمة الرئيسية',
     menuDeclaration: 'التصريح',
