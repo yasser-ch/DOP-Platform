@@ -64,6 +64,7 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, user, o
   const [searching, setSearching] = useState(false)
   const [query, setQuery] = useState('')
   const headerRef = useRef<HTMLElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   const id = useId()
   const navigate = useNavigate()
 
@@ -73,6 +74,11 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, user, o
     setSearching(false)
     setQuery('')
   }
+
+  // La recherche vient d'être ouverte par l'utilisateur : le curseur va dans le champ.
+  useEffect(() => {
+    if (searching) searchRef.current?.focus()
+  }, [searching])
 
   // Un changement de page referme tout ; Échap et un clic à l'extérieur aussi.
   useEffect(closeAll, [current])
@@ -205,7 +211,7 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, user, o
               <input
                 type="search"
                 className="ds-input"
-                autoFocus
+                ref={searchRef}
                 aria-label={labels.searchPlaceholder}
                 placeholder={labels.searchPlaceholder}
                 value={query}

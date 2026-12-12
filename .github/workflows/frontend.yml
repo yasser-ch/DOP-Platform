@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build (Node 22)
+    name: Audit, lint, tests et build (Node 22)
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -41,5 +41,21 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Audit des dépendances (échec si HIGH ou CRITICAL)
+        run: npm audit --audit-level=high
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Tests
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Vérifier l'absence des mocks dans le build
+        run: |
+          if grep -rlE "mockServiceWorker|setupWorker|dop-mocks" dist; then
+            echo "Les mocks ne doivent pas se trouver dans le build de production"
+            exit 1
+          fi
