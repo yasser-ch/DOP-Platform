@@ -17,7 +17,7 @@ export const SLIDES: Slide[] = [
     date: '18 novembre 2026',
     title: 'Ouverture de la campagne de déclaration 2026',
     summary: 'La plateforme accepte les déclarations initiales, complémentaires et de renouvellement.',
-    href: '#/espace-declarant',
+    href: '/espace-declarant',
     image: 'patio',
     alt: ALT.patio,
   },
@@ -25,7 +25,7 @@ export const SLIDES: Slide[] = [
     date: '10 novembre 2026',
     title: "Rappel d'échéance : préparez votre dépôt",
     summary: 'Consultez votre échéance et finalisez votre déclaration avant la date limite.',
-    href: '#/espace-declarant',
+    href: '/espace-declarant',
     image: 'dossiers',
     alt: ALT.dossiers,
   },
@@ -33,7 +33,7 @@ export const SLIDES: Slide[] = [
     date: '2 novembre 2026',
     title: 'Le guide du déclarant mis à jour',
     summary: 'Les réponses aux questions les plus fréquentes sur le formulaire et les justificatifs.',
-    href: '#/aide',
+    href: '/aide',
     image: 'zellige',
     alt: ALT.zellige,
   },
@@ -41,20 +41,20 @@ export const SLIDES: Slide[] = [
     date: '20 octobre 2026',
     title: 'Protection des données : nos engagements',
     summary: 'Ce que la plateforme collecte, pourquoi, et comment demander la suppression.',
-    href: '#/confidentialite',
+    href: '/confidentialite',
     image: 'salle',
     alt: ALT.salle,
   },
 ]
 
 export const NEWS = [
-  { date: '2026-11-18', title: 'Ouverture de la campagne de déclaration 2026', href: '#/espace-declarant', image: 'patio' },
-  { date: '2026-11-10', title: "Rappel d'échéance pour les renouvellements", href: '#/espace-declarant', image: 'dossiers' },
-  { date: '2026-11-02', title: 'Guide du déclarant : nouvelle édition', href: '#/aide', image: 'zellige' },
-  { date: '2026-10-20', title: 'Protection des données personnelles', href: '#/confidentialite', image: 'donnees' },
+  { date: '2026-11-18', title: 'Ouverture de la campagne de déclaration 2026', href: '/espace-declarant', image: 'patio' },
+  { date: '2026-11-10', title: "Rappel d'échéance pour les renouvellements", href: '/espace-declarant', image: 'dossiers' },
+  { date: '2026-11-02', title: 'Guide du déclarant : nouvelle édition', href: '/aide', image: 'zellige' },
+  { date: '2026-10-20', title: 'Protection des données personnelles', href: '/confidentialite', image: 'donnees' },
 ]
 
-export const FEATURE = { title: 'Guide du déclarant : toutes les étapes expliquées', href: '#/aide', image: 'couloir', alt: ALT.couloir }
+export const FEATURE = { title: 'Guide du déclarant : toutes les étapes expliquées', href: '/aide', image: 'couloir', alt: ALT.couloir }
 
 export const GALLERY = [
   { image: 'salle', alt: ALT.salle },

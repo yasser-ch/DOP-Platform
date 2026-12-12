@@ -33,10 +33,10 @@ function UiGuide() {
     <main className="ds-container">
       <h2 style={{ marginTop: 0 }}>Tuiles d'accès rapide</h2>
       <TileGrid>
-        <Tile title="Ma déclaration" icon={DocumentIcon} href="#">
+        <Tile title="Ma déclaration" icon={DocumentIcon} href="/ui">
           Consulter ou compléter votre déclaration.
         </Tile>
-        <Tile title="Mon profil" icon={UserIcon} href="#">
+        <Tile title="Mon profil" icon={UserIcon} href="/ui">
           Gérer les informations de votre compte.
         </Tile>
         <Tile title="Mon statut" icon={CheckIcon}>

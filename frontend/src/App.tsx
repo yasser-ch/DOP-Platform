@@ -1,48 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import type { ComponentType } from 'react'
+import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { useAccessibility } from './accessibility'
 import { ConsentProvider, useConsent } from './consent'
-import { AccessibilityMenu, AppFooter, AppHeader, CookieBanner, LanguageSwitch, SkipLink } from './design-system'
+import { AccessibilityMenu, AppFooter, AppHeader, CookieBanner, LanguageSwitch, SkipLink, Spinner } from './design-system'
 import type { FooterColumn, MenuEntry, NavLink } from './design-system'
 import { LangContext, useT } from './i18n'
 import type { Lang } from './i18n'
-import Aide from './pages/Aide'
-import Assujettis from './pages/Assujettis'
-import Conditions from './pages/Conditions'
-import Confidentialite from './pages/Confidentialite'
-import Cookies from './pages/Cookies'
-import Declarant from './pages/Declarant'
-import Desabonnement from './pages/Desabonnement'
-import Home from './pages/Home'
-import Licences from './pages/Licences'
-import Login from './pages/Login'
-import Mentions from './pages/Mentions'
-import NotFound from './pages/NotFound'
-import Register from './pages/Register'
-import SuppressionDonnees from './pages/SuppressionDonnees'
 
-// Navigation provisoire par adresse "#/..." : le vrai routage (React Router) arrive avec DODP-95.
-const ROUTES: Record<string, ComponentType> = {
-  '/': Home,
-  '/espace-declarant': Declarant,
-  '/assujettis': Assujettis,
-  '/connexion': Login,
-  '/inscription': Register,
-  '/aide': Aide,
-  '/mentions-legales': Mentions,
-  '/confidentialite': Confidentialite,
-  '/conditions': Conditions,
-  '/cookies': Cookies,
-  '/licences': Licences,
-  '/desabonnement': Desabonnement,
-  '/suppression-donnees': SuppressionDonnees,
-}
-
-function currentPath(): string {
-  return window.location.hash.replace(/^#/, '') || '/'
-}
-
-function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangChange: (lang: Lang) => void }) {
+// Mise en page commune : en-tête, zone de contenu (la page de la route), pied de page.
+function Shell({ lang, onLangChange }: { lang: Lang; onLangChange: (lang: Lang) => void }) {
+  const { pathname: path } = useLocation()
+  const loading = useNavigation().state === 'loading'
   const t = useT()
   const consent = useConsent()
   const a11y = useAccessibility(consent.choice === 'accepted')
@@ -59,34 +27,34 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
   }, [path])
 
   const links: NavLink[] = [
-    { href: '#/', label: t('navHome') },
-    { href: '#/espace-declarant', label: t('navDeclarant') },
-    { href: '#/assujettis', label: t('navAssujettis') },
-    { href: '#/connexion', label: t('navLogin') },
+    { href: '/', label: t('navHome') },
+    { href: '/espace-declarant', label: t('navDeclarant') },
+    { href: '/assujettis', label: t('navAssujettis') },
+    { href: '/connexion', label: t('navLogin') },
   ]
   const menu: MenuEntry[] = [
     {
       label: t('menuDeclaration'),
       items: [
-        { href: '#/', label: t('menuPresentation') },
-        { href: '#/connexion', label: t('menuSubmit') },
+        { href: '/', label: t('menuPresentation') },
+        { href: '/connexion', label: t('menuSubmit') },
       ],
     },
-    { label: t('menuAssujettis'), items: [{ href: '#/assujettis', label: t('menuList') }] },
+    { label: t('menuAssujettis'), items: [{ href: '/assujettis', label: t('menuList') }] },
     {
       label: t('navDeclarant'),
       items: [
-        { href: '#/espace-declarant', label: t('menuSituation') },
-        { href: '#/inscription', label: t('menuSignup') },
+        { href: '/espace-declarant', label: t('menuSituation') },
+        { href: '/inscription', label: t('menuSignup') },
       ],
     },
     {
       label: t('menuHelp'),
       items: [
-        { href: '#/aide', label: t('footerHelp') },
-        { href: '#/mentions-legales', label: t('footerLegal') },
-        { href: '#/conditions', label: t('footerTerms') },
-        { href: '#/confidentialite', label: t('footerPrivacy') },
+        { href: '/aide', label: t('footerHelp') },
+        { href: '/mentions-legales', label: t('footerLegal') },
+        { href: '/conditions', label: t('footerTerms') },
+        { href: '/confidentialite', label: t('footerPrivacy') },
       ],
     },
   ]
@@ -95,29 +63,27 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
     {
       title: t('footerInfo'),
       items: [
-        { href: '#/aide', label: t('footerHelp') },
-        { href: '#/mentions-legales', label: t('footerLegal') },
-        { href: '#/confidentialite', label: t('footerPrivacy') },
-        { href: '#/conditions', label: t('footerTerms') },
-        { href: '#/cookies', label: t('footerCookies') },
-        { href: '#/licences', label: t('footerLicenses') },
+        { href: '/aide', label: t('footerHelp') },
+        { href: '/mentions-legales', label: t('footerLegal') },
+        { href: '/confidentialite', label: t('footerPrivacy') },
+        { href: '/conditions', label: t('footerTerms') },
+        { href: '/cookies', label: t('footerCookies') },
+        { href: '/licences', label: t('footerLicenses') },
       ],
     },
     {
       title: t('footerMyData'),
       items: [
-        { href: '#/desabonnement', label: t('footerUnsubscribe') },
-        { href: '#/suppression-donnees', label: t('footerDeletion') },
+        { href: '/desabonnement', label: t('footerUnsubscribe') },
+        { href: '/suppression-donnees', label: t('footerDeletion') },
         { label: t('footerManageCookies'), onClick: consent.reopen },
       ],
     },
   ]
 
-  const Page = ROUTES[path] ?? NotFound
-
   return (
     <>
-      <SkipLink href={`#${path}`} onActivate={() => contentRef.current?.focus()}>
+      <SkipLink href={path} onActivate={() => contentRef.current?.focus()}>
         {t('skip')}
       </SkipLink>
       {consent.bannerOpen && (
@@ -129,14 +95,14 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
             refuse: t('cookieRefuse'),
             more: t('cookieMore'),
           }}
-          policyHref="#/cookies"
+          policyHref="/cookies"
           onAccept={consent.accept}
           onRefuse={consent.refuse}
         />
       )}
       <AppHeader
         menu={menu}
-        current={`#${path}`}
+        current={path}
         labels={{
           disclaimer: t('utility'),
           brand: t('brand'),
@@ -151,7 +117,12 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
         languageSwitch={<LanguageSwitch lang={lang} onChange={onLangChange} />}
       />
       <div id="contenu" ref={contentRef} tabIndex={-1} className="ds-content">
-        <Page />
+        {loading && (
+          <div className="gov-loading">
+            <Spinner label="Chargement de la page…" />
+          </div>
+        )}
+        <Outlet />
       </div>
       <AppFooter about={t('footerAbout')} columns={columns} note={t('footerNote')} />
       <AccessibilityMenu
@@ -163,7 +134,7 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
           reset: t('a11yReset'),
           help: t('help'),
         }}
-        helpHref="#/aide"
+        helpHref="/aide"
         size={a11y.size}
         contrast={a11y.contrast}
         onSizeChange={a11y.setSize}
@@ -175,17 +146,7 @@ function Shell({ path, lang, onLangChange }: { path: string; lang: Lang; onLangC
 }
 
 function App() {
-  const [path, setPath] = useState(currentPath)
   const [lang, setLang] = useState<Lang>('fr')
-
-  useEffect(() => {
-    const onChange = () => {
-      setPath(currentPath())
-      window.scrollTo(0, 0)
-    }
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
 
   // L'arabe s'écrit de droite à gauche : on met à jour la langue et le sens de lecture du document.
   useEffect(() => {
@@ -198,7 +159,8 @@ function App() {
   return (
     <ConsentProvider>
       <LangContext.Provider value={value}>
-        <Shell path={path} lang={lang} onLangChange={setLang} />
+        <Shell lang={lang} onLangChange={setLang} />
+        <ScrollRestoration />
       </LangContext.Provider>
     </ConsentProvider>
   )

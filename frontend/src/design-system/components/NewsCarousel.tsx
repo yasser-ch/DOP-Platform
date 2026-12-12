@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import { Photo } from './Photo'
@@ -64,9 +65,9 @@ export function NewsCarousel({ slides }: { slides: Slide[] }) {
             <p className="gov-carousel__date">{slide.date}</p>
             <h2>{slide.title}</h2>
             <p>{slide.summary}</p>
-            <a className="ds-btn ds-btn--primary" href={slide.href}>
+            <Link className="ds-btn ds-btn--primary" to={slide.href}>
               Lire la suite
-            </a>
+            </Link>
           </div>
           <Photo key={slide.image} name={slide.image} alt={slide.alt} className="gov-carousel__image" eager />
         </div>

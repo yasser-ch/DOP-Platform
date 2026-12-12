@@ -1,10 +1,11 @@
+import { Link } from 'react-router'
 import { Alert, Banner, Breadcrumb, Button, Card, Field, Input } from '../design-system'
 
 // Maquette : le formulaire n'est pas encore relié à l'API (ticket DODP-56).
 function Login() {
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Connexion' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Connexion' }]} />
       <Banner title="Connexion" subtitle="Accédez à votre espace" />
       <main className="ds-container" style={{ maxWidth: '34rem' }}>
         <Card>
@@ -18,7 +19,7 @@ function Login() {
             <Button type="submit">Se connecter</Button>
           </form>
           <p style={{ marginTop: 'var(--space-4)', marginBottom: 0 }}>
-            Pas encore de compte ? <a href="#/inscription">Créer un compte</a>
+            Pas encore de compte ? <Link to="/inscription">Créer un compte</Link>
           </p>
         </Card>
         <div style={{ marginTop: 'var(--space-4)' }}>

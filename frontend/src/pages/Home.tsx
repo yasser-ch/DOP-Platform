@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import { getHealth } from '../api/endpoints'
 import { Alert, Banner, Button, ButtonLink, Card, NewsCarousel, Photo, Spinner, Stat, StatGrid, StatusBadge, Tile, TileGrid } from '../design-system'
@@ -70,7 +71,7 @@ function Home() {
         }
       >
         <p style={{ marginTop: 'var(--space-5)' }}>
-          <ButtonLink href="#/inscription" variant="secondary">
+          <ButtonLink href="/inscription" variant="secondary">
             {t('campaignCta')}
           </ButtonLink>
         </p>
@@ -89,7 +90,7 @@ function Home() {
                   <Photo name={item.image} alt="" />
                   <div>
                     <time dateTime={item.date}>{item.date.split('-').reverse().join('/')}</time>
-                    <a href={item.href}>{item.title}</a>
+                    <Link to={item.href}>{item.title}</Link>
                   </div>
                 </li>
               ))}
@@ -99,10 +100,10 @@ function Home() {
             <h2 id="alaune" className="gov-section-title">
               À la une
             </h2>
-            <a className="gov-feature" href={FEATURE.href}>
+            <Link className="gov-feature" to={FEATURE.href}>
               <Photo name={FEATURE.image} alt={FEATURE.alt} />
               <span className="gov-feature__title">{FEATURE.title}</span>
-            </a>
+            </Link>
           </section>
         </div>
 
@@ -117,16 +118,16 @@ function Home() {
 
         <h2 className="gov-section-title">Que souhaitez-vous faire ?</h2>
         <TileGrid>
-          <Tile title="Je vérifie ma situation" icon={CheckIcon} href="#/espace-declarant" moreLabel={t('seeMore')}>
+          <Tile title="Je vérifie ma situation" icon={CheckIcon} href="/espace-declarant" moreLabel={t('seeMore')}>
             Savoir si je figure sur la liste des assujettis et connaître mon échéance.
           </Tile>
-          <Tile title="Je crée mon compte" icon={UserPlusIcon} href="#/inscription" moreLabel={t('seeMore')}>
+          <Tile title="Je crée mon compte" icon={UserPlusIcon} href="/inscription" moreLabel={t('seeMore')}>
             M'inscrire avec mon adresse e-mail pour accéder à mon espace.
           </Tile>
-          <Tile title="Je me connecte" icon={LockIcon} href="#/connexion" moreLabel={t('seeMore')}>
+          <Tile title="Je me connecte" icon={LockIcon} href="/connexion" moreLabel={t('seeMore')}>
             Retrouver mon espace déclarant ou la liste des assujettis.
           </Tile>
-          <Tile title="Je consulte les assujettis" icon={ListIcon} href="#/assujettis" moreLabel={t('seeMore')}>
+          <Tile title="Je consulte les assujettis" icon={ListIcon} href="/assujettis" moreLabel={t('seeMore')}>
             Suivre les échéances de déclaration (autorité de tutelle).
           </Tile>
         </TileGrid>

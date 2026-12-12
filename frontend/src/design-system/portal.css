@@ -653,3 +653,10 @@
     transform: none;
   }
 }
+
+/* ----- Chargement d'une page (routes à la demande) ----- */
+.gov-loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5);
+}

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 export interface Crumb {
   label: string
   /** Absent pour la page courante (dernier élément). */
@@ -12,7 +13,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
         {items.map((item, index) => (
           <li key={item.label}>
             {item.href && index < items.length - 1 ? (
-              <a href={item.href}>{item.label}</a>
+              <Link to={item.href}>{item.label}</Link>
             ) : (
               <span aria-current="page">{item.label}</span>
             )}

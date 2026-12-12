@@ -19,7 +19,7 @@ function Declarant() {
   const v = MOCK_VERIFICATION
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Espace déclarant' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Espace déclarant' }]} />
       <Banner title="Mon espace déclarant" subtitle="Votre situation et votre échéance" />
       <main className="ds-container">
         <Alert tone="info" title="Votre situation">

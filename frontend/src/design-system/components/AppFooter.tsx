@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 export type FooterItem = { label: string; href: string } | { label: string; onClick: () => void }
 
 export interface FooterColumn {
@@ -29,7 +30,7 @@ export function AppFooter({ about, columns, note }: AppFooterProps) {
                 {column.items.map((item) => (
                   <li key={item.label}>
                     {'href' in item ? (
-                      <a href={item.href}>{item.label}</a>
+                      <Link to={item.href}>{item.label}</Link>
                     ) : (
                       <button type="button" className="ds-footer__linkbtn" onClick={item.onClick}>
                         {item.label}

@@ -13,7 +13,7 @@ interface LegalPageProps {
 export function LegalPage({ title, subtitle, children, draft = true }: LegalPageProps) {
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: title }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: title }]} />
       <Banner title={title} subtitle={subtitle} />
       <main className="ds-container" style={{ maxWidth: '48rem' }}>
         {draft && (

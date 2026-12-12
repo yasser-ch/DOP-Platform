@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { LegalPage } from './LegalPage'
 
 function Conditions() {
@@ -28,12 +29,12 @@ function Conditions() {
       <h2>Propriété intellectuelle</h2>
       <p>
         Le contenu et le code du projet appartiennent à leurs auteurs. Les polices et images utilisées sont détaillées dans
-        la page <a href="#/licences">Licences et crédits</a>.
+        la page <Link to="/licences">Licences et crédits</Link>.
       </p>
 
       <h2>Données personnelles</h2>
       <p>
-        Le traitement de vos données est décrit dans la <a href="#/confidentialite">politique de confidentialité</a>.
+        Le traitement de vos données est décrit dans la <Link to="/confidentialite">politique de confidentialité</Link>.
       </p>
 
       <h2>Modification et droit applicable</h2>

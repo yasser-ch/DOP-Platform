@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { ReactNode } from 'react'
 
 interface TileProps {
@@ -32,9 +33,9 @@ export function Tile({ title, children, icon, href, moreLabel = 'Voir plus' }: T
     </>
   )
   return href ? (
-    <a className="ds-tile" href={href}>
+    <Link className="ds-tile" to={href}>
       {content}
-    </a>
+    </Link>
   ) : (
     <div className="ds-tile">{content}</div>
   )

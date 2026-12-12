@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Alert, Banner, Breadcrumb, Button, Card, CheckboxField, Field, Input } from '../design-system'
@@ -35,7 +36,7 @@ function Register() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Créer un compte' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Créer un compte' }]} />
       <Banner title="Créer un compte" subtitle="Inscrivez-vous pour accéder à votre espace" />
       <main className="ds-container" style={{ maxWidth: '34rem' }}>
         <Card>
@@ -58,13 +59,13 @@ function Register() {
               label={
                 <>
                   J'ai lu et j'accepte les{' '}
-                  <a href="#/conditions" target="_blank" rel="noopener noreferrer">
+                  <Link to="/conditions" target="_blank" rel="noopener noreferrer">
                     conditions d'utilisation
-                  </a>{' '}
+                  </Link>{' '}
                   et la{' '}
-                  <a href="#/confidentialite" target="_blank" rel="noopener noreferrer">
+                  <Link to="/confidentialite" target="_blank" rel="noopener noreferrer">
                     politique de confidentialité
-                  </a>
+                  </Link>
                   .
                 </>
               }
@@ -74,7 +75,7 @@ function Register() {
             <Button type="submit">Créer mon compte</Button>
           </form>
           <p style={{ marginTop: 'var(--space-4)', marginBottom: 0 }}>
-            Déjà inscrit ? <a href="#/connexion">Se connecter</a>
+            Déjà inscrit ? <Link to="/connexion">Se connecter</Link>
           </p>
         </Card>
         <div style={{ marginTop: 'var(--space-4)' }}>
