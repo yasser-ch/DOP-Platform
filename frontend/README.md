@@ -15,6 +15,7 @@ L'interface est pour l'instant un ensemble de **maquettes** (données fictives, 
 ```bash
 npm install      # installe les dépendances (npm ci pour une installation reproductible)
 npm run dev      # serveur de développement sur http://localhost:5173
+npm run dev:mocks # même serveur avec l'API simulée (sans backend)
 npm run build    # vérification TypeScript puis build de production dans dist/
 ```
 
@@ -57,6 +58,12 @@ frontend/
     ├── design-system/    # tokens CSS, composants, polices, motifs
     └── pages/            # pages (maquettes)
 ```
+
+## API simulée (mocks)
+
+`npm run dev:mocks` active des mocks [MSW](https://mswjs.io) (`VITE_USE_MOCKS=true`, fichier `.env.mocks`). Ils sont désactivés par défaut et n'existent pas dans le build de production.
+
+Simulés : `/auth/register`, `/auth/login`, `/assujettis`, `/assujettis/me/verification`. Comptes fictifs : `declarant@dop.example`, `magistrat@dop.example`, `tutelle@dop.example`, `admin@dop.example` (mot de passe dans `src/mocks/data.ts`). L'adresse `panne@dop.example` simule une panne du serveur.
 
 ## Appeler l'API
 
