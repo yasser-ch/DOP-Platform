@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 
@@ -59,6 +60,7 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
   const [query, setQuery] = useState('')
   const headerRef = useRef<HTMLElement>(null)
   const id = useId()
+  const navigate = useNavigate()
 
   const closeAll = () => {
     setOpenMenu(null)
@@ -94,7 +96,9 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
 
   function submitSearch(event: FormEvent) {
     event.preventDefault()
-    if (results[0]) window.location.hash = results[0].href
+    if (!results[0]) return
+    navigate(results[0].href)
+    closeAll()
   }
 
   return (
@@ -107,13 +111,13 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
       )}
       <header className="gov-header" ref={headerRef}>
         <div className="gov-container gov-header__inner">
-          <a className="gov-brand" href="#/" aria-label={`${labels.brand} - ${labels.home}`}>
+          <Link className="gov-brand" to="/" aria-label={`${labels.brand} - ${labels.home}`}>
             <img src="/seal.svg" alt="" width={60} height={60} />
             <span>
               <span className="gov-brand__name">{labels.brand}</span>
               <span className="gov-brand__tag">{labels.tagline}</span>
             </span>
-          </a>
+          </Link>
 
           {menu.length > 0 && (
             <nav id={`${id}-nav`} className={`gov-menu${mobileOpen ? ' gov-menu--open' : ''}`} aria-label={labels.menu}>
@@ -132,9 +136,9 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
                     <ul id={`${id}-sub-${index}`} className="gov-submenu" hidden={openMenu !== entry.label}>
                       {entry.items.map((item) => (
                         <li key={item.label}>
-                          <a href={item.href} aria-current={item.href === current ? 'page' : undefined} onClick={closeAll}>
+                          <Link to={item.href} aria-current={item.href === current ? 'page' : undefined} onClick={closeAll}>
                             {item.label}
-                          </a>
+                          </Link>
                         </li>
                       ))}
                     </ul>
@@ -159,9 +163,9 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
                   <path d="M20 20l-4-4" />
                 </svg>
               </button>
-              <a className="ds-btn ds-btn--primary gov-login" href="#/connexion">
+              <Link className="ds-btn ds-btn--primary gov-login" to="/connexion">
                 {labels.login}
-              </a>
+              </Link>
               <button
                 type="button"
                 className="gov-iconbtn gov-burger"
@@ -196,9 +200,9 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
                   <ul>
                     {results.map((page) => (
                       <li key={page.href}>
-                        <a href={page.href} onClick={closeAll}>
+                        <Link to={page.href} onClick={closeAll}>
                           {page.label}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>

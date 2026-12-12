@@ -4,7 +4,7 @@ import { Alert, Banner, Breadcrumb } from '../design-system'
 function Mentions() {
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Mentions légales' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Mentions légales' }]} />
       <Banner title="Mentions légales" subtitle="Informations sur la plateforme et vos données" />
       <main className="ds-container" style={{ maxWidth: '48rem' }}>
         <Alert tone="info" title="Texte de maquette">

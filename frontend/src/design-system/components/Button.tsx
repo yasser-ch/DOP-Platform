@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'danger'
@@ -12,10 +13,11 @@ export function Button({ variant = 'primary', className = '', type = 'button', .
 }
 
 interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string
   variant?: ButtonVariant
 }
 
 // Un lien qui a l'apparence d'un bouton (navigation, pas action).
-export function ButtonLink({ variant = 'primary', className = '', ...rest }: ButtonLinkProps) {
-  return <a className={`ds-btn ds-btn--${variant} ${className}`.trim()} {...rest} />
+export function ButtonLink({ variant = 'primary', className = '', href, ...rest }: ButtonLinkProps) {
+  return <Link to={href} className={`ds-btn ds-btn--${variant} ${className}`.trim()} {...rest} />
 }

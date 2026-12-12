@@ -7,7 +7,7 @@ function Desabonnement() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Se désabonner des e-mails' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Se désabonner des e-mails' }]} />
       <Banner title="Se désabonner des e-mails" subtitle="Gérez les rappels que vous recevez" />
       <main className="ds-container" style={{ maxWidth: '40rem' }}>
         <Card title="Rappels d'échéance par e-mail">

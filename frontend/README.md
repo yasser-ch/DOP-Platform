@@ -18,21 +18,21 @@ npm run dev      # serveur de développement sur http://localhost:5173
 npm run build    # vérification TypeScript puis build de production dans dist/
 ```
 
-## Pages (maquettes)
+## Pages et routage
 
-Navigation provisoire par adresse `#/...` (le vrai routage arrive avec le ticket DODP-95). Le guide de style est sur `/ui`.
+Routage avec React Router (`src/routes.tsx`) : chaque page est chargée à la demande, l'en-tête et le pied de page sont communs, une adresse inconnue affiche la page 404 et une erreur de chargement ou d'affichage affiche une page d'erreur. La protection des routes par rôle relève du ticket S43. Le guide de style est sur `/ui`.
 
 | Adresse | Page |
 |---|---|
-| `#/` | Accueil |
-| `#/espace-declarant` | Espace déclarant (situation, échéances) |
-| `#/assujettis` | Liste des assujettis (recherche, filtre) |
-| `#/connexion`, `#/inscription` | Connexion, inscription (consentements et âge) |
-| `#/aide`, `#/mentions-legales` | Aide et FAQ, mentions légales |
-| `#/confidentialite`, `#/conditions`, `#/cookies` | Politique de confidentialité, conditions d'utilisation, cookies |
-| `#/licences` | Licences et crédits (polices, images) |
-| `#/desabonnement` | Se désabonner des e-mails |
-| `#/suppression-donnees` | Demande de suppression des données |
+| `/` | Accueil |
+| `/espace-declarant` | Espace déclarant (situation, échéances) |
+| `/assujettis` | Liste des assujettis (recherche, filtre) |
+| `/connexion`, `/inscription` | Connexion, inscription (consentements et âge) |
+| `/aide`, `/mentions-legales` | Aide et FAQ, mentions légales |
+| `/confidentialite`, `/conditions`, `/cookies` | Politique de confidentialité, conditions d'utilisation, cookies |
+| `/licences` | Licences et crédits (polices, images) |
+| `/desabonnement` | Se désabonner des e-mails |
+| `/suppression-donnees` | Demande de suppression des données |
 
 Les textes juridiques sont des **textes de maquette** à compléter et valider par l'équipe avant toute mise en ligne.
 
@@ -47,8 +47,9 @@ frontend/
 ├── nginx.conf            # config nginx de l'image Docker (proxy /api + fallback SPA)
 ├── Dockerfile            # build Node 22, puis nginx non-root sur le port 8080
 └── src/
-    ├── main.tsx          # monte l'application (/ui = guide de style)
-    ├── App.tsx           # navigation, en-tête, pied de page, bannière de cookies
+    ├── main.tsx          # monte le routeur
+    ├── routes.tsx        # table des routes (pages chargées à la demande)
+    ├── App.tsx           # mise en page commune : en-tête, pied de page, bannière de cookies
     ├── consent.tsx       # consentement au stockage non essentiel
     ├── accessibility.ts  # préférences d'affichage (taille du texte, contraste)
     ├── i18n.tsx          # aperçu FR / AR (en-tête, pied de page, accueil)
@@ -76,7 +77,7 @@ Exemple : `GET /api/actuator/health` atteint `GET /actuator/health` sur l'API Ga
 
 - **Pas de donnée inutile** : l'inscription ne demande que l'e-mail et le mot de passe. L'âge (18 ans ou plus) s'atteste par une case à cocher, sans date de naissance.
 - **Consentements** : aucune case n'est cochée par défaut. L'inscription exige l'acceptation des conditions et de la politique de confidentialité ; les rappels par e-mail sont facultatifs.
-- **Stockage navigateur** : voir la page `#/cookies`. Aucun suivi, aucune mesure d'audience, aucun service tiers (les polices sont hébergées avec le site). La mémorisation des préférences d'affichage n'a lieu qu'avec le consentement de l'utilisateur ; le jeton de connexion reste en mémoire, jamais dans le navigateur.
+- **Stockage navigateur** : voir la page `/cookies`. Aucun suivi, aucune mesure d'audience, aucun service tiers (les polices sont hébergées avec le site). La mémorisation des préférences d'affichage n'a lieu qu'avec le consentement de l'utilisateur ; le jeton de connexion reste en mémoire, jamais dans le navigateur.
 - **Droits** : pages de désabonnement et de suppression de données.
 
 ### À prévoir côté backend (maquettes non reliées)
@@ -97,4 +98,4 @@ Elles se placent dans `public/images/` au format WebP (environ 1200 × 800) : `p
 
 ## Licences
 
-Police : IBM Plex Sans Arabic, sous SIL Open Font License 1.1 (texte dans `public/licenses/`). Le sceau est propre à la plateforme et les images d'illustration sont générées par IA ; les conditions d'usage de l'outil sont à vérifier avant publication (page `#/licences`).
+Police : IBM Plex Sans Arabic, sous SIL Open Font License 1.1 (texte dans `public/licenses/`). Le sceau est propre à la plateforme et les images d'illustration sont générées par IA ; les conditions d'usage de l'outil sont à vérifier avant publication (page `/licences`).

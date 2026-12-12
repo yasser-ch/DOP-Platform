@@ -19,7 +19,7 @@ function Assujettis() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Assujettis' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Assujettis' }]} />
       <Banner title="Liste des assujettis" subtitle="Suivi des échéances de déclaration" />
       <main className="ds-container">
         <div style={{ display: 'grid', gap: 'var(--space-4)', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))' }}>

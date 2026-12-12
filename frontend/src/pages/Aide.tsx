@@ -4,7 +4,7 @@ import { Banner, Breadcrumb, Card, Details } from '../design-system'
 function Aide() {
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Aide et contact' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Aide et contact' }]} />
       <Banner title="Aide et contact" subtitle="Les réponses aux questions les plus fréquentes" />
       <main className="ds-container" style={{ maxWidth: '48rem' }}>
         <h2 style={{ marginTop: 0 }}>Questions fréquentes</h2>

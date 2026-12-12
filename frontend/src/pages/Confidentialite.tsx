@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { LegalPage } from './LegalPage'
 
 function Confidentialite() {
@@ -19,7 +20,7 @@ function Confidentialite() {
       </ul>
       <p>
         Nous ne demandons ni date de naissance, ni numéro de téléphone, ni localisation, et nous n'enregistrons aucune
-        donnée sur votre appareil au-delà de ce que décrit la <a href="#/cookies">politique de cookies</a>.
+        donnée sur votre appareil au-delà de ce que décrit la <Link to="/cookies">politique de cookies</Link>.
       </p>
 
       <h2>Pourquoi ?</h2>
@@ -52,10 +53,10 @@ function Confidentialite() {
       <ul>
         <li>accéder à vos données et demander leur rectification ;</li>
         <li>
-          demander leur suppression : <a href="#/suppression-donnees">formulaire de suppression des données</a> ;
+          demander leur suppression : <Link to="/suppression-donnees">formulaire de suppression des données</Link> ;
         </li>
         <li>
-          vous opposer aux e-mails : <a href="#/desabonnement">se désabonner</a> ;
+          vous opposer aux e-mails : <Link to="/desabonnement">se désabonner</Link> ;
         </li>
         <li>modifier votre choix sur les cookies, depuis le pied de page (« Gérer les cookies »).</li>
       </ul>

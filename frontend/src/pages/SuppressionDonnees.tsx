@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Alert, Banner, Breadcrumb, Button, Card, CheckboxField, Field, Input, Modal } from '../design-system'
@@ -21,12 +22,12 @@ function SuppressionDonnees() {
 
   return (
     <>
-      <Breadcrumb items={[{ label: 'Accueil', href: '#/' }, { label: 'Supprimer mes données' }]} />
+      <Breadcrumb items={[{ label: 'Accueil', href: '/' }, { label: 'Supprimer mes données' }]} />
       <Banner title="Supprimer mes données" subtitle="Demandez la suppression de votre compte" />
       <main className="ds-container" style={{ maxWidth: '40rem' }}>
         <p>
           Vous pouvez demander la suppression de votre compte et des données qui y sont liées. Certaines informations peuvent
-          devoir être conservées pour répondre à une obligation légale : la <a href="#/confidentialite">politique de confidentialité</a> le
+          devoir être conservées pour répondre à une obligation légale : la <Link to="/confidentialite">politique de confidentialité</Link> le
           précise.
         </p>
         <Card>

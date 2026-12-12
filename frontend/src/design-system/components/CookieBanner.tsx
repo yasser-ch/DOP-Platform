@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 export interface CookieBannerLabels {
   title: string
   text: string
@@ -21,7 +22,7 @@ export function CookieBanner({ labels, policyHref, onAccept, onRefuse }: CookieB
         <div className="ds-cookie__text">
           <h2>{labels.title}</h2>
           <p>
-            {labels.text} <a href={policyHref}>{labels.more}</a>
+            {labels.text} <Link to={policyHref}>{labels.more}</Link>
           </p>
         </div>
         <div className="ds-cookie__actions">

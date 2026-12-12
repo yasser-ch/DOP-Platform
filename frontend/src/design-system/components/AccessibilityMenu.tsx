@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { useEffect, useId, useRef, useState } from 'react'
 
 export type TextSize = 100 | 112 | 125
@@ -63,12 +64,12 @@ export function AccessibilityMenu({ labels, helpHref, size, contrast, onSizeChan
             <path d="M5 8.5l7 1.5 7-1.5M12 10v5M9 21l3-6 3 6" />
           </svg>
         </button>
-        <a className="ds-floating__btn" href={helpHref} aria-label={labels.help}>
+        <Link className="ds-floating__btn" to={helpHref} aria-label={labels.help}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="9" />
             <path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01" />
           </svg>
-        </a>
+        </Link>
       </div>
 
       {open && (
