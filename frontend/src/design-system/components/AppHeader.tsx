@@ -22,6 +22,7 @@ export interface HeaderLabels {
   search: string
   searchPlaceholder: string
   searchEmpty: string
+  logout: string
 }
 
 const DEFAULT_LABELS: HeaderLabels = {
@@ -34,6 +35,7 @@ const DEFAULT_LABELS: HeaderLabels = {
   search: 'Rechercher',
   searchPlaceholder: 'Rechercher une page ou un service',
   searchEmpty: 'Aucun résultat.',
+  logout: 'Déconnexion',
 }
 
 interface AppHeaderProps {
@@ -41,6 +43,9 @@ interface AppHeaderProps {
   /** href de la page courante (marquée avec aria-current). */
   current?: string
   labels?: HeaderLabels
+  /** Utilisateur connecté : remplace le bouton « Connexion ». */
+  user?: { email: string; role: string } | null
+  onLogout?: () => void
   /** Emplacement du sélecteur de langue, au-dessus de l'en-tête. */
   languageSwitch?: ReactNode
 }
@@ -53,7 +58,7 @@ const chevron = (
 
 // En-tête institutionnel : avertissement, langues, identité, menu à rubriques, recherche et connexion.
 // Le sceau est propre à la plateforme : aucun emblème ni logo d'institution.
-export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languageSwitch }: AppHeaderProps) {
+export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, user, onLogout, languageSwitch }: AppHeaderProps) {
   const [openMenu, setOpenMenu] = useState<string | null>(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [searching, setSearching] = useState(false)
@@ -163,9 +168,21 @@ export function AppHeader({ menu = [], current, labels = DEFAULT_LABELS, languag
                   <path d="M20 20l-4-4" />
                 </svg>
               </button>
-              <Link className="ds-btn ds-btn--primary gov-login" to="/connexion">
-                {labels.login}
-              </Link>
+              {user ? (
+                <>
+                  <span className="gov-user">
+                    <span className="gov-user__email">{user.email}</span>
+                    <span className="gov-user__role">{user.role}</span>
+                  </span>
+                  <button type="button" className="ds-btn ds-btn--secondary gov-login" onClick={onLogout}>
+                    {labels.logout}
+                  </button>
+                </>
+              ) : (
+                <Link className="ds-btn ds-btn--primary gov-login" to="/connexion">
+                  {labels.login}
+                </Link>
+              )}
               <button
                 type="button"
                 className="gov-iconbtn gov-burger"

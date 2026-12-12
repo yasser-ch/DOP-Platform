@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
 import { useAccessibility } from './accessibility'
+import { AuthProvider, useAuth } from './auth/AuthContext'
+import { ROLE_LABELS } from './auth/session'
 import { ConsentProvider, useConsent } from './consent'
-import { AccessibilityMenu, AppFooter, AppHeader, CookieBanner, LanguageSwitch, SkipLink, Spinner } from './design-system'
+import { AccessibilityMenu, AppFooter, Alert, AppHeader, CookieBanner, LanguageSwitch, SkipLink, Spinner } from './design-system'
 import type { FooterColumn, MenuEntry, NavLink } from './design-system'
 import { LangContext, useT } from './i18n'
 import type { Lang } from './i18n'
@@ -12,6 +14,7 @@ function Shell({ lang, onLangChange }: { lang: Lang; onLangChange: (lang: Lang) 
   const { pathname: path } = useLocation()
   const loading = useNavigation().state === 'loading'
   const t = useT()
+  const auth = useAuth()
   const consent = useConsent()
   const a11y = useAccessibility(consent.choice === 'accepted')
   const contentRef = useRef<HTMLDivElement>(null)
@@ -113,13 +116,23 @@ function Shell({ lang, onLangChange }: { lang: Lang; onLangChange: (lang: Lang) 
           search: t('search'),
           searchPlaceholder: t('searchPlaceholder'),
           searchEmpty: t('searchEmpty'),
+          logout: t('logout'),
         }}
+        user={auth.user && { email: auth.user.email, role: ROLE_LABELS[auth.user.role] }}
+        onLogout={auth.logout}
         languageSwitch={<LanguageSwitch lang={lang} onChange={onLangChange} />}
       />
       <div id="contenu" ref={contentRef} tabIndex={-1} className="ds-content">
         {loading && (
           <div className="gov-loading">
             <Spinner label="Chargement de la page…" />
+          </div>
+        )}
+        {auth.expired && path !== '/inscription' && (
+          <div className="gov-container" style={{ marginTop: 'var(--space-4)' }}>
+            <Alert tone="warning">
+              {t('sessionExpired')} <Link to="/connexion">{t('navLogin')}</Link>
+            </Alert>
           </div>
         )}
         <Outlet />
@@ -158,10 +171,12 @@ function App() {
 
   return (
     <ConsentProvider>
-      <LangContext.Provider value={value}>
-        <Shell lang={lang} onLangChange={setLang} />
-        <ScrollRestoration />
-      </LangContext.Provider>
+      <AuthProvider>
+        <LangContext.Provider value={value}>
+          <Shell lang={lang} onLangChange={setLang} />
+          <ScrollRestoration />
+        </LangContext.Provider>
+      </AuthProvider>
     </ConsentProvider>
   )
 }

@@ -3,7 +3,7 @@
 Interface web de la plateforme DOP : React 18 + TypeScript (strict) + Vite.
 Choix documentés dans [`docs/decisions/`](../docs/decisions/) : framework (0002), design system (0003), conformité des données (0004), refonte institutionnelle (0005).
 
-L'interface est pour l'instant un ensemble de **maquettes** (données fictives, formulaires non reliés à l'API), sauf le test de santé de l'accueil qui appelle `/api/actuator/health`. Les vrais écrans suivent les tickets Jira (routage S81, connexion S42, etc.).
+L'interface est pour l'instant un ensemble de **maquettes** (données fictives, formulaires non reliés à l'API), sauf l'inscription, la connexion et le test de santé de l'accueil qui appelle `/api/actuator/health`. Les vrais écrans suivent les tickets Jira (routage S81, connexion S42, etc.).
 
 ## Prérequis
 
@@ -69,7 +69,11 @@ Simulés : `/auth/register`, `/auth/login`, `/assujettis`, `/assujettis/me/verif
 
 Les composants n'écrivent jamais de `fetch` ni de chemin d'API : ils importent les fonctions de `src/api/endpoints.ts`.
 Les erreurs arrivent sous forme d'`ApiError` (`kind` : `network`, `timeout`, `unauthorized`, `forbidden`, `server`, `client`) avec un message prêt à afficher en français.
-Le jeton JWT n'est pas géré ici : le contexte d'authentification (ticket S42) le fournit avec `setTokenProvider` et se déconnecte via `setUnauthorizedHandler` en cas de 401.
+Le jeton JWT n'est pas géré ici : le contexte d'authentification le fournit avec `setTokenProvider` et se déconnecte via `setUnauthorizedHandler` en cas de 401.
+
+## Authentification
+
+Le jeton JWT est conservé **en mémoire uniquement** (`src/auth/AuthContext.tsx`) : recharger la page déconnecte. La déconnexion est automatique à l'expiration (15 minutes) ou sur un 401. Le rôle lu dans le jeton sert à l'affichage ; les droits sont contrôlés par le backend. La protection des routes relève de S43 et le code OTP de S86.
 
 ## Fonctionnement du proxy `/api`
 
@@ -93,7 +97,7 @@ Ces écrans n'ont pas encore d'endpoint correspondant :
 
 - désabonnement des e-mails (lien présent dans chaque e-mail envoyé par `notification-service`) ;
 - demande de suppression des données (avec les règles de conservation légales) ;
-- enregistrement du consentement aux e-mails.
+- enregistrement du consentement aux rappels par e-mail (la case a été retirée de l'inscription tant que le backend ne peut pas l'enregistrer).
 
 ## Accessibilité
 
